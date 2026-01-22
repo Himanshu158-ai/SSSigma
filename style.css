@@ -1,0 +1,330 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, sans-serif;
+}
+
+body {
+  background: #1e1e1e;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.rotate-handle {
+  width: 14px;
+  height: 14px;
+  background: white;
+  border: 2px solid black;
+  border-radius: 50%;
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: grab;
+}
+
+
+.topbar {
+  height: 48px;
+  background: #181818;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.topbar .logo {
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.topbar button {
+  background: #2a2a2a;
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  margin-left: 8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.topbar button:hover {
+  background: #3a3a3a;
+}
+
+.element {
+  position: absolute;
+  cursor: move;
+  color: white !important;
+}
+
+
+.editor {
+  display: flex;
+  height: calc(100vh - 48px);
+}
+
+
+.sidebar {
+  width: 220px;
+  background: #181818;
+  padding: 12px;
+  border-right: 1px solid #2a2a2a;
+}
+
+.sidebar.right {
+  border-right: none;
+  border-left: 1px solid #2a2a2a;
+}
+
+.sidebar h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #aaa;
+}
+
+.layers {
+  list-style: none;
+  padding: 1rem 0rem;
+  display: flex;
+  gap: 0.7rem;
+}
+
+.layers button {
+  padding: 8px;
+  background: #6c6b6bd5;
+  margin-bottom: 6px;
+  border-radius: 4px;
+
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+}
+
+.layers button:hover {
+  background: #585757d5;
+  color: white;
+  scale: 1.1;
+}
+
+.layers button:active {
+  background: #3b82f6;
+  color: white;
+}
+
+
+.sidebar label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.sidebar input {
+  margin-top: 4px;
+  padding: 6px;
+  background: #222;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 4px;
+}
+
+
+.canvas-wrapper {
+  flex: 1;
+  background: #202020;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  background: rgba(30, 30, 30, 0.773);
+  position: relative;
+  box-shadow: 0 0 0 1px #444;
+  overflow: scroll;
+}
+
+.canvas::-webkit-scrollbar {
+  display: none;
+}
+
+
+.element {
+  position: absolute;
+  background: #3b82f6;
+}
+
+.element.selected {
+  border: 2px dashed white;
+}
+
+.resize {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border: 1px solid #000;
+  position: absolute;
+}
+
+.resize.br {
+  right: -4px;
+  bottom: -4px;
+  cursor: se-resize;
+}
+
+.resize.bl {
+  left: -4px;
+  bottom: -4px;
+  cursor: sw-resize;
+}
+
+.resize.tr {
+  right: -4px;
+  top: -4px;
+  cursor: ne-resize;
+}
+
+.resize.tl {
+  left: -4px;
+  top: -4px;
+  cursor: nw-resize;
+}
+
+
+.element.selected {
+  /* outline: 2px solid #3b82f6 !important; */
+  outline-offset: 2px;
+}
+
+.topbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.topbar button {
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+
+.topbar button:active {
+  transform: scale(0.95);
+}
+
+
+.canvas {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+
+.canvas::-webkit-scrollbar {
+  width: 8px;
+}
+
+.canvas::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 8px;
+}
+
+
+.sidebar {
+  min-width: 200px;
+}
+
+.sidebar.right label input {
+  font-size: 14px;
+}
+
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 180px;
+  }
+
+  .topbar {
+    height: auto;
+    padding: 8px;
+  }
+
+  .canvas-wrapper {
+    padding: 0;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+
+  .editor {
+    flex-direction: column;
+  }
+
+
+  .sidebar.left,
+  .sidebar.right {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-left: none;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .canvas-wrapper {
+    flex: 1;
+    min-height: 55vh;
+    order: 2;
+  }
+
+  .sidebar.left {
+    order: 1;
+  }
+
+  .sidebar.right {
+    order: 3;
+  }
+
+
+  .layers {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+
+  .sidebar input {
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .tools {
+    justify-content: flex-start;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tools button {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .sidebar h3 {
+    font-size: 13px;
+  }
+}
